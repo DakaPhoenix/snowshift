@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Snowshift | Rescue an AI handoff</title>
+<meta name="description" content="What if your AI drops out 45 minutes before print? Try a rescue with two backups, resumable tasks and a private review that stays put.">
+<meta property="og:title" content="Snowshift · Rescue an AI handoff">
+<meta property="og:description" content="Take Comet offline. Can three other agents still get a winter photo zine to print on time?">
+<meta name="theme-color" content="#153b43">
+<style>
+*{box-sizing:border-box}html{scrollbar-gutter:stable}body{--ink:#132d38;--mute:#506671;--green:#1b6659;--paper:#fffdf8;--line:#d8dfda;background:#f4f3eb;color:var(--ink);margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}button,input,select{font:inherit}button,select,summary{cursor:pointer}button{border:0;color:inherit;background:none;padding:0}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #de7a39;outline-offset:4px}button:hover{filter:brightness(.92)}.wrap{width:min(1196px,93%);margin:auto}header,.row,.chip,.identity,nav,.stack,.bar{display:flex;align-items:center}header,.row{justify-content:space-between;gap:14px}header{padding:18px 0}.brand{font-size:22px;letter-spacing:-1px;font-weight:780}.brand svg{margin-right:8px}nav{gap:8px}nav button,.btn{border:1px solid #cdd5cd;border-radius:10px;background:var(--paper);font-size:14px;font-weight:600;padding:10px 14px;white-space:nowrap}.primary{background:#183f45;color:white;border-color:#183f45}.label,.chip,.time,.marks,.tiny{font:600 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px}.chip{border-radius:99px;gap:7px;padding:6px 10px;background:#e2eae1;color:#305e52}.chip:before{content:'';width:7px;height:7px;border-radius:50%;background:#37816b}.hero{position:relative;background:#102e3e;isolation:isolate;border-radius:24px;overflow:hidden;color:#f9f6e8;min-height:268px;display:flex;align-items:center;box-shadow:0 4px 0 #132d3809}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:100%;z-index:-2}.hero:after{position:absolute;inset:0;background:linear-gradient(90deg,#102e3e 2%,#102e3ef9 25%,#102e3e00 74%);content:'';z-index:-1}.lead{padding:31px 4%;width:min(67%,726px)}.lead .label{color:#a6dacf}.lead h1{font-family:Georgia,serif;font-weight:400;margin:10px 0;line-height:1.03;font-size:clamp(35px,4.1vw,60px);letter-spacing:-1.8px;text-wrap:balance}.lead p{max-width:475px;line-height:1.48;color:#d4e5df;font-size:16px;margin:0 0 19px}.lead button{padding:12px 18px;background:#ffd091;color:#16323f;font-weight:700;border-radius:10px}.lead .sub{color:#e1eee9;background:transparent;font-weight:600}.section{margin:24px 0 14px}h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.55px}.soft{color:var(--mute);font-size:14px}.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.person,.panel{border:1px solid var(--line);background:var(--paper);border-radius:16px;box-shadow:0 2px 1px #23322a04}.person{padding:16px;text-align:left;transition:background .2s}.person.off{background:#ebece7;border:1px dashed #a3b2ad}.identity{gap:10px}.identity strong{font-size:17px;letter-spacing:-.3px}.identity small{display:block;color:var(--mute);margin-top:3px}.portrait{width:44px;flex:none;display:block}.switch{width:34px;background:#1a7361;border-radius:30px;height:20px;padding:3px;flex-shrink:0}.switch:before{content:'';display:block;width:14px;height:14px;border-radius:50%;background:#fff;transform:translateX(14px);transition:transform .22s}.off .switch{background:#8a9798}.off .switch:before{transform:none}.off .portrait{filter:grayscale(1);opacity:.73}.work{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;margin:20px 0 12px}.panel{padding:22px}.controls{display:flex;align-items:center;gap:8px}.controls select{color:var(--ink);border:1px solid #cdd5cd;border-radius:7px;padding:5px;background:#fffcf5}.timeline{--col:39%;margin-top:10px}.marks,.task{display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:center}.marks{padding:5px 0;color:var(--mute);letter-spacing:.4px;font-size:10px}.ticks{display:flex;justify-content:space-between}.task{width:100%;text-align:left;border-top:1px solid #e3e7e2;padding:0;min-height:53px}.task:hover,.task.chosen{background:#edf5ef}.task.chosen{box-shadow:inset 3px 0 #347265}.task .title{padding:7px 9px;font-weight:600;font-size:14px;line-height:1.3}.title small,.reason{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--mute)}.lane{height:100%;position:relative;background:linear-gradient(to right,#d8e2de 1px,transparent 1px) 0 0/25%}.bar{position:absolute;top:50%;transform:translateY(-50%);justify-content:center;border-radius:7px;font-weight:700;font-size:12px;height:28px;border:1px solid #102e3e13;white-space:nowrap}.bar.moved{border:1px solid #27665360}.bar.late{border:2px solid #b65624}.held{color:#9c4427;font-size:13px;padding:7px;background:#f6e5d8;border-radius:6px}.data{background:#153b43;color:#fff;border:0;display:flex;flex-direction:column;gap:15px}.data .label{color:#a9d7cc}.number{font:48px/1 Georgia;letter-spacing:-1px;color:#ffe1a9}.data p{color:#e5f0eb;line-height:1.48}.data small{line-height:1.5;color:#c3d9d5}.data hr{border:0;border-top:1px solid #ffffff40;width:100%;margin:0}.data .btn{margin-top:auto;background:#f9edcf;color:#233e40}.details{border-top:1px solid #dbe3dc;background:#f6f7f0;padding:12px 14px;font-size:14px;border-radius:0 0 9px 9px;line-height:1.5}.details p{margin-top:3px;color:#425964}.info{padding:16px 0 28px;flex-wrap:wrap}summary{font-weight:600}details p{max-width:70ch;line-height:1.6;padding-top:9px}dialog{border:0;background:#fffdf8;border-radius:20px;color:var(--ink);width:min(92%,580px);padding:26px;box-shadow:0 18px 120px #0003}dialog::backdrop{background:#091e29b0}dialog p{margin-top:12px;line-height:1.6}dialog .step{background:#edf1eb;padding:14px;border-radius:12px}dialog button{margin-top:16px}dialog header{padding:0}dialog header button{margin:0}.guide{font-size:13px;color:#c1e4d9}#reviewRows{max-height:52vh;overflow:auto}#status{min-height:20px}.legend{display:inline-flex;gap:7px;align-items:center;font-size:12px;color:var(--mute)}
+@media(min-width:2400px){.wrap{width:1400px}.hero{min-height:324px}}
+@media(max-width:970px){.work{grid-template-columns:1fr}.roster{grid-template-columns:1fr 1fr}.lead{width:75%}.data{display:grid;grid-template-columns:1fr 1fr}.data hr{display:none}.hero svg{width:120%}.hero:after{background:linear-gradient(90deg,#102e3efc,#102e3ed6 32%,#102e3e33 90%)}}
+@media(max-width:640px){.brand{font-size:19px}.chip{display:none}.wrap{width:93%}nav button,.btn{padding:9px;font-size:13px}.hero{min-height:388px;align-items:flex-start}.hero svg{height:51%;width:172%;bottom:0}.hero:after{background:linear-gradient(#102e3e 12%,#102e3e 47%,#102e3e00 72%)}.lead{width:100%;padding:24px 20px 134px}.lead p{font-size:14px}.lead h1{font-size:37px}.lead button{padding:10px}.section{flex-wrap:wrap;gap:4px;margin-top:19px}.section .soft{font-size:13px}.person{padding:10px 8px}.person .row{gap:4px}.identity{gap:5px}.identity strong{font-size:15px}.identity small{font-size:11px}.portrait{width:34px}.switch{width:26px;height:16px;padding:2px}.switch:before{width:12px;height:12px;transform:translateX(10px)}.roster{gap:7px}.work{margin-top:13px}.panel{padding:14px 10px}.panel h2{font-size:17px}.controls{font-size:12px;gap:3px}.timeline{--col:43%}.task .title{padding:7px 5px;font-size:12px}.title small{font-size:11px}.bar{font-size:10px;overflow:hidden}.data{display:flex;padding:18px}.info{gap:10px}.hero .sub{font-size:13px}.lead button{font-size:14px}.marks{font-size:9px}.held{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.identity>span,.title,.details,.lead,.person,.data,.step{min-width:0;overflow-wrap:anywhere}.identity{min-width:0}.section{scroll-margin:12px}
+.proof{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px;font-size:13px;color:var(--mute)}
+.proof button,.proof a{font-weight:600;color:#195e55;text-decoration:underline;text-underline-offset:3px}.proof button{text-align:left}
+@media(max-width:640px){.proof{font-size:12px}.proof span{display:none}.work .panel{min-width:0}.brand{gap:2px}}
+</style>
+</head><body>
+<div class="wrap">
+<header><div class="identity"><div class="brand identity"><svg viewBox="0 0 40 40" height="32" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#183e45"/><path d="M20 5v30M7 12l26 16M7 28l26-16M14 9l6 6 6-6M14 31l6-6 6 6" stroke="#f8d59e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Snowshift</div><span class="chip">Local demo</span></div><nav><button id="reset">Reset</button><button class="primary" id="guide">How it works</button></nav></header>
+<main>
+<section class="hero"><svg aria-hidden="true" viewBox="0 0 1200 280" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10283e"/><stop offset=".56" stop-color="#418286"/><stop offset=".79" stop-color="#ffb77d"/><stop offset="1" stop-color="#97bdc2"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffcd89" stop-opacity=".83"/><stop offset="1" stop-color="#ffc689" stop-opacity="0"/></radialGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#e4eee0"/><stop offset="1" stop-color="#8cb8bf"/></linearGradient>
+<path id="pine" d="M-1 2V-22H-20L-9-43H-17L-7-64H-12L0-100L12-64H7L17-43H9L20-22H1V2Z"/>
+</defs>
+<rect width="1200" height="280" fill="url(#sky)"/>
+<path d="M415 99 Q664 -5 843 30 T1187 -20 L1157 -10 Q997 93 851 59 T415 114" fill="#80f1c4" opacity=".13"/>
+<path d="M430 63 Q674 -4 831 42 T1200 -9 Q1034 126 837 56 T440 83" fill="#79d6ab" opacity=".18"/>
+<circle cx="958" cy="93" r="150" fill="url(#halo)"/><circle cx="958" cy="93" r="47" fill="#ffdfaa"/>
+<circle cx="1135" cy="15" r="1.27" fill="#f1f3de" opacity="0.8"/><circle cx="995" cy="60" r="1.18" fill="#f1f3de" opacity="0.8"/><circle cx="562" cy="131" r="0.80" fill="#f1f3de" opacity="0.9"/><circle cx="928" cy="83" r="1.39" fill="#f1f3de" opacity="0.6"/><circle cx="862" cy="85" r="1.21" fill="#f1f3de" opacity="0.9"/><circle cx="795" cy="97" r="0.73" fill="#f1f3de" opacity="0.5"/><circle cx="1195" cy="22" r="0.71" fill="#f1f3de" opacity="0.9"/><circle cx="985" cy="67" r="0.82" fill="#f1f3de" opacity="0.5"/><circle cx="1157" cy="120" r="0.51" fill="#f1f3de" opacity="0.4"/><circle cx="941" cy="59" r="0.92" fill="#f1f3de" opacity="0.9"/><circle cx="1006" cy="36" r="0.59" fill="#f1f3de" opacity="0.5"/><circle cx="703" cy="90" r="1.04" fill="#f1f3de" opacity="0.6"/><circle cx="720" cy="106" r="1.24" fill="#f1f3de" opacity="0.9"/><circle cx="586" cy="130" r="1.28" fill="#f1f3de" opacity="0.7"/><circle cx="647" cy="81" r="0.76" fill="#f1f3de" opacity="1.0"/><circle cx="1081" cy="120" r="0.92" fill="#f1f3de" opacity="0.4"/><circle cx="997" cy="56" r="1.34" fill="#f1f3de" opacity="0.6"/><circle cx="900" cy="137" r="0.88" fill="#f1f3de" opacity="0.7"/><circle cx="857" cy="93" r="1.51" fill="#f1f3de" opacity="0.8"/><circle cx="756" cy="137" r="1.18" fill="#f1f3de" opacity="0.7"/><circle cx="870" cy="11" r="1.57" fill="#f1f3de" opacity="0.9"/><circle cx="1150" cy="142" r="0.53" fill="#f1f3de" opacity="0.6"/><circle cx="611" cy="43" r="1.62" fill="#f1f3de" opacity="0.4"/><circle cx="1058" cy="142" r="0.55" fill="#f1f3de" opacity="0.7"/><circle cx="1012" cy="57" r="0.51" fill="#f1f3de" opacity="0.8"/><circle cx="984" cy="14" r="1.31" fill="#f1f3de" opacity="0.6"/><circle cx="784" cy="94" r="0.59" fill="#f1f3de" opacity="0.8"/><circle cx="698" cy="20" r="1.52" fill="#f1f3de" opacity="0.6"/><circle cx="657" cy="38" r="1.48" fill="#f1f3de" opacity="0.8"/><circle cx="645" cy="19" r="0.80" fill="#f1f3de" opacity="0.5"/><circle cx="920" cy="27" r="0.75" fill="#f1f3de" opacity="0.4"/><circle cx="814" cy="129" r="0.58" fill="#f1f3de" opacity="0.7"/><circle cx="573" cy="1" r="1.59" fill="#f1f3de" opacity="0.5"/><circle cx="1189" cy="102" r="1.20" fill="#f1f3de" opacity="0.5"/><circle cx="822" cy="123" r="1.10" fill="#f1f3de" opacity="0.5"/><circle cx="1053" cy="6" r="1.12" fill="#f1f3de" opacity="0.4"/><circle cx="518" cy="62" r="1.07" fill="#f1f3de" opacity="0.9"/><circle cx="560" cy="46" r="0.75" fill="#f1f3de" opacity="0.5"/><circle cx="773" cy="10" r="0.64" fill="#f1f3de" opacity="0.6"/><circle cx="1159" cy="114" r="1.25" fill="#f1f3de" opacity="0.4"/><circle cx="834" cy="125" r="0.64" fill="#f1f3de" opacity="0.9"/><circle cx="702" cy="56" r="0.68" fill="#f1f3de" opacity="0.9"/><circle cx="1059" cy="122" r="0.56" fill="#f1f3de" opacity="0.8"/><circle cx="1194" cy="111" r="0.76" fill="#f1f3de" opacity="0.7"/><circle cx="597" cy="34" r="1.30" fill="#f1f3de" opacity="0.4"/><circle cx="883" cy="43" r="1.39" fill="#f1f3de" opacity="0.7"/><circle cx="804" cy="115" r="1.63" fill="#f1f3de" opacity="0.6"/><circle cx="1061" cy="23" r="0.91" fill="#f1f3de" opacity="0.9"/><circle cx="587" cy="20" r="0.52" fill="#f1f3de" opacity="0.8"/><circle cx="660" cy="74" r="1.02" fill="#f1f3de" opacity="0.7"/><circle cx="946" cy="34" r="1.54" fill="#f1f3de" opacity="0.7"/><circle cx="720" cy="101" r="0.58" fill="#f1f3de" opacity="0.9"/><circle cx="748" cy="126" r="1.57" fill="#f1f3de" opacity="0.6"/><circle cx="795" cy="83" r="1.26" fill="#f1f3de" opacity="1.0"/><circle cx="1007" cy="33" r="0.71" fill="#f1f3de" opacity="0.7"/><circle cx="1095" cy="113" r="0.88" fill="#f1f3de" opacity="0.5"/><circle cx="1092" cy="75" r="1.35" fill="#f1f3de" opacity="0.9"/><circle cx="703" cy="31" r="1.05" fill="#f1f3de" opacity="1.0"/><circle cx="680" cy="95" r="0.85" fill="#f1f3de" opacity="0.5"/><circle cx="837" cy="69" r="1.27" fill="#f1f3de" opacity="0.8"/><circle cx="534" cy="3" r="0.92" fill="#f1f3de" opacity="0.9"/><circle cx="740" cy="59" r="1.25" fill="#f1f3de" opacity="0.7"/><circle cx="743" cy="39" r="1.12" fill="#f1f3de" opacity="0.7"/><circle cx="682" cy="96" r="0.61" fill="#f1f3de" opacity="0.4"/><circle cx="558" cy="30" r="0.51" fill="#f1f3de" opacity="0.5"/><circle cx="1041" cy="60" r="0.74" fill="#f1f3de" opacity="0.5"/><circle cx="510" cy="109" r="1.53" fill="#f1f3de" opacity="0.7"/><circle cx="906" cy="3" r="0.46" fill="#f1f3de" opacity="0.9"/><circle cx="605" cy="130" r="1.65" fill="#f1f3de" opacity="0.8"/><circle cx="1041" cy="123" r="1.01" fill="#f1f3de" opacity="0.9"/><circle cx="807" cy="116" r="1.51" fill="#f1f3de" opacity="0.5"/><circle cx="849" cy="17" r="1.30" fill="#f1f3de" opacity="0.8"/><circle cx="1044" cy="133" r="0.99" fill="#f1f3de" opacity="0.8"/><circle cx="1076" cy="112" r="1.18" fill="#f1f3de" opacity="0.7"/><circle cx="740" cy="25" r="0.88" fill="#f1f3de" opacity="0.7"/><circle cx="515" cy="71" r="1.10" fill="#f1f3de" opacity="0.9"/><circle cx="632" cy="32" r="0.87" fill="#f1f3de" opacity="0.5"/><circle cx="523" cy="102" r="1.32" fill="#f1f3de" opacity="0.8"/><circle cx="667" cy="109" r="0.82" fill="#f1f3de" opacity="0.6"/><circle cx="781" cy="100" r="1.08" fill="#f1f3de" opacity="0.5"/><circle cx="867" cy="129" r="0.66" fill="#f1f3de" opacity="0.6"/><circle cx="782" cy="106" r="1.04" fill="#f1f3de" opacity="0.9"/><circle cx="1037" cy="87" r="1.24" fill="#f1f3de" opacity="0.4"/><circle cx="858" cy="50" r="0.71" fill="#f1f3de" opacity="0.5"/><circle cx="685" cy="34" r="1.37" fill="#f1f3de" opacity="1.0"/><circle cx="654" cy="79" r="0.49" fill="#f1f3de" opacity="0.7"/>
+<path fill="#709ba1" d="M530 216 L660 112 678 122 735 87 756 116 818 95 902 136 963 110 986 119 1075 66 1210 122V280H530Z"/>
+<path fill="#dce1ce" d="M674 127 L735 87 756 116 735 103 723 113 721 105ZM970 128L1075 66 1180 111 1113 93 1110 101 1075 78 1063 101 1057 94Z"/>
+<path fill="#2a5264" d="M520 232 L694 96 717 111 755 70 893 183 938 160 1005 184 1126 90 1210 144V280H520Z"/>
+<path fill="#aec9cd" d="M606 167L694 96 717 111 755 70 893 183 809 131 798 143 759 94 767 131 748 112 718 153 689 109 676 133 658 132ZM1050 149L1126 90 1210 144 1160 129 1125 102 1120 125 1111 118Z"/>
+<path fill="#396b72" d="M470 245 Q618 125 791 178T1104 162L1200 136V280H470Z"/>
+<use href="#pine" fill="#27535b" transform="translate(500.0 213.9) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(508.1 215.1) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(516.2 216.1) scale(0.16)"/><use href="#pine" fill="#27535b" transform="translate(524.3 216.9) scale(0.31)"/><use href="#pine" fill="#27535b" transform="translate(532.4 217.7) scale(0.15)"/><use href="#pine" fill="#27535b" transform="translate(540.6 218.2) scale(0.20)"/><use href="#pine" fill="#27535b" transform="translate(548.7 218.7) scale(0.34)"/><use href="#pine" fill="#27535b" transform="translate(556.8 218.9) scale(0.59)"/><use href="#pine" fill="#27535b" transform="translate(564.9 219.0) scale(0.31)"/><use href="#pine" fill="#27535b" transform="translate(573.0 218.9) scale(0.52)"/><use href="#pine" fill="#27535b" transform="translate(581.1 218.7) scale(0.16)"/><use href="#pine" fill="#27535b" transform="translate(589.2 218.3) scale(0.45)"/><use href="#pine" fill="#27535b" transform="translate(597.3 217.8) scale(0.24)"/><use href="#pine" fill="#27535b" transform="translate(605.4 217.1) scale(0.34)"/><use href="#pine" fill="#27535b" transform="translate(613.6 216.2) scale(0.45)"/><use href="#pine" fill="#27535b" transform="translate(621.7 215.2) scale(0.36)"/><use href="#pine" fill="#27535b" transform="translate(629.8 214.1) scale(0.53)"/><use href="#pine" fill="#27535b" transform="translate(637.9 212.9) scale(0.45)"/><use href="#pine" fill="#27535b" transform="translate(646.0 211.5) scale(0.57)"/><use href="#pine" fill="#27535b" transform="translate(654.1 210.1) scale(0.29)"/><use href="#pine" fill="#27535b" transform="translate(662.2 208.5) scale(0.16)"/><use href="#pine" fill="#27535b" transform="translate(670.3 206.9) scale(0.23)"/><use href="#pine" fill="#27535b" transform="translate(678.4 205.2) scale(0.30)"/><use href="#pine" fill="#27535b" transform="translate(686.6 203.5) scale(0.28)"/><use href="#pine" fill="#27535b" transform="translate(694.7 201.7) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(702.8 199.9) scale(0.44)"/><use href="#pine" fill="#27535b" transform="translate(710.9 198.1) scale(0.23)"/><use href="#pine" fill="#27535b" transform="translate(719.0 196.3) scale(0.36)"/><use href="#pine" fill="#27535b" transform="translate(727.1 194.5) scale(0.24)"/><use href="#pine" fill="#27535b" transform="translate(735.2 192.8) scale(0.44)"/><use href="#pine" fill="#27535b" transform="translate(743.3 191.1) scale(0.56)"/><use href="#pine" fill="#27535b" transform="translate(751.4 189.5) scale(0.42)"/><use href="#pine" fill="#27535b" transform="translate(759.6 187.9) scale(0.22)"/><use href="#pine" fill="#27535b" transform="translate(767.7 186.5) scale(0.41)"/><use href="#pine" fill="#27535b" transform="translate(775.8 185.1) scale(0.50)"/><use href="#pine" fill="#27535b" transform="translate(783.9 183.9) scale(0.25)"/><use href="#pine" fill="#27535b" transform="translate(792.0 182.8) scale(0.14)"/><use href="#pine" fill="#27535b" transform="translate(800.1 181.8) scale(0.48)"/><use href="#pine" fill="#27535b" transform="translate(808.2 180.9) scale(0.58)"/><use href="#pine" fill="#27535b" transform="translate(816.3 180.2) scale(0.14)"/><use href="#pine" fill="#27535b" transform="translate(824.4 179.7) scale(0.22)"/><use href="#pine" fill="#27535b" transform="translate(832.6 179.3) scale(0.15)"/><use href="#pine" fill="#27535b" transform="translate(840.7 179.1) scale(0.56)"/><use href="#pine" fill="#27535b" transform="translate(848.8 179.0) scale(0.18)"/><use href="#pine" fill="#27535b" transform="translate(856.9 179.1) scale(0.15)"/><use href="#pine" fill="#27535b" transform="translate(865.0 179.3) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(873.1 179.8) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(881.2 180.3) scale(0.14)"/><use href="#pine" fill="#27535b" transform="translate(889.3 181.0) scale(0.29)"/><use href="#pine" fill="#27535b" transform="translate(897.4 181.9) scale(0.22)"/><use href="#pine" fill="#27535b" transform="translate(905.6 182.9) scale(0.39)"/><use href="#pine" fill="#27535b" transform="translate(913.7 184.1) scale(0.43)"/><use href="#pine" fill="#27535b" transform="translate(921.8 185.3) scale(0.22)"/><use href="#pine" fill="#27535b" transform="translate(929.9 186.7) scale(0.23)"/><use href="#pine" fill="#27535b" transform="translate(938.0 188.2) scale(0.58)"/><use href="#pine" fill="#27535b" transform="translate(946.1 189.7) scale(0.39)"/><use href="#pine" fill="#27535b" transform="translate(954.2 191.3) scale(0.49)"/><use href="#pine" fill="#27535b" transform="translate(962.3 193.0) scale(0.53)"/><use href="#pine" fill="#27535b" transform="translate(970.4 194.8) scale(0.37)"/><use href="#pine" fill="#27535b" transform="translate(978.6 196.6) scale(0.46)"/><use href="#pine" fill="#27535b" transform="translate(986.7 198.3) scale(0.12)"/><use href="#pine" fill="#27535b" transform="translate(994.8 200.1) scale(0.23)"/><use href="#pine" fill="#27535b" transform="translate(1002.9 201.9) scale(0.58)"/><use href="#pine" fill="#27535b" transform="translate(1011.0 203.7) scale(0.34)"/><use href="#pine" fill="#27535b" transform="translate(1019.1 205.4) scale(0.25)"/><use href="#pine" fill="#27535b" transform="translate(1027.2 207.1) scale(0.34)"/><use href="#pine" fill="#27535b" transform="translate(1035.3 208.7) scale(0.17)"/><use href="#pine" fill="#27535b" transform="translate(1043.4 210.3) scale(0.41)"/><use href="#pine" fill="#27535b" transform="translate(1051.6 211.7) scale(0.16)"/><use href="#pine" fill="#27535b" transform="translate(1059.7 213.0) scale(0.45)"/><use href="#pine" fill="#27535b" transform="translate(1067.8 214.3) scale(0.48)"/><use href="#pine" fill="#27535b" transform="translate(1075.9 215.4) scale(0.32)"/><use href="#pine" fill="#27535b" transform="translate(1084.0 216.3) scale(0.23)"/><use href="#pine" fill="#27535b" transform="translate(1092.1 217.2) scale(0.29)"/><use href="#pine" fill="#27535b" transform="translate(1100.2 217.8) scale(0.55)"/><use href="#pine" fill="#27535b" transform="translate(1108.3 218.4) scale(0.25)"/><use href="#pine" fill="#27535b" transform="translate(1116.4 218.7) scale(0.24)"/><use href="#pine" fill="#27535b" transform="translate(1124.6 218.9) scale(0.14)"/><use href="#pine" fill="#27535b" transform="translate(1132.7 219.0) scale(0.22)"/><use href="#pine" fill="#27535b" transform="translate(1140.8 218.9) scale(0.35)"/><use href="#pine" fill="#27535b" transform="translate(1148.9 218.6) scale(0.59)"/><use href="#pine" fill="#27535b" transform="translate(1157.0 218.2) scale(0.53)"/><use href="#pine" fill="#27535b" transform="translate(1165.1 217.6) scale(0.17)"/><use href="#pine" fill="#27535b" transform="translate(1173.2 216.8) scale(0.38)"/><use href="#pine" fill="#27535b" transform="translate(1181.3 215.9) scale(0.40)"/><use href="#pine" fill="#27535b" transform="translate(1189.4 214.9) scale(0.37)"/><use href="#pine" fill="#27535b" transform="translate(1197.6 213.8) scale(0.19)"/><use href="#pine" fill="#27535b" transform="translate(1205.7 212.5) scale(0.11)"/><use href="#pine" fill="#27535b" transform="translate(1213.8 211.1) scale(0.28)"/><use href="#pine" fill="#27535b" transform="translate(1221.9 209.6) scale(0.37)"/>
+<path d="M486 234 Q624 162 798 205T1200 165V280H486Z" fill="#aac9c5"/>
+<use href="#pine" fill="#183e46" transform="translate(500.0 251.9) scale(0.22)"/><use href="#pine" fill="#183e46" transform="translate(513.0 253.7) scale(0.56)"/><use href="#pine" fill="#183e46" transform="translate(526.1 255.1) scale(0.24)"/><use href="#pine" fill="#183e46" transform="translate(539.1 256.1) scale(0.27)"/><use href="#pine" fill="#183e46" transform="translate(552.1 256.8) scale(0.68)"/><use href="#pine" fill="#183e46" transform="translate(565.2 257.0) scale(0.45)"/><use href="#pine" fill="#183e46" transform="translate(578.2 256.8) scale(0.81)"/><use href="#pine" fill="#183e46" transform="translate(591.3 256.2) scale(0.64)"/><use href="#pine" fill="#183e46" transform="translate(604.3 255.2) scale(0.96)"/><use href="#pine" fill="#183e46" transform="translate(617.3 253.8) scale(0.71)"/><use href="#pine" fill="#183e46" transform="translate(630.4 252.0) scale(0.50)"/><use href="#pine" fill="#183e46" transform="translate(643.4 250.0) scale(0.74)"/><use href="#pine" fill="#183e46" transform="translate(656.4 247.6) scale(0.30)"/><use href="#pine" fill="#183e46" transform="translate(669.5 245.1) scale(0.95)"/><use href="#pine" fill="#183e46" transform="translate(682.5 242.3) scale(0.45)"/><use href="#pine" fill="#183e46" transform="translate(695.5 239.5) scale(0.18)"/><use href="#pine" fill="#183e46" transform="translate(708.6 236.6) scale(0.23)"/><use href="#pine" fill="#183e46" transform="translate(721.6 233.7) scale(0.90)"/><use href="#pine" fill="#183e46" transform="translate(734.6 230.9) scale(0.28)"/><use href="#pine" fill="#183e46" transform="translate(747.7 228.2) scale(0.28)"/><use href="#pine" fill="#183e46" transform="translate(760.7 225.7) scale(0.17)"/><use href="#pine" fill="#183e46" transform="translate(773.8 223.5) scale(0.35)"/><use href="#pine" fill="#183e46" transform="translate(786.8 221.5) scale(0.63)"/><use href="#pine" fill="#183e46" transform="translate(799.8 219.8) scale(0.48)"/><use href="#pine" fill="#183e46" transform="translate(812.9 218.5) scale(0.47)"/><use href="#pine" fill="#183e46" transform="translate(825.9 217.6) scale(0.51)"/><use href="#pine" fill="#183e46" transform="translate(838.9 217.1) scale(0.37)"/><use href="#pine" fill="#183e46" transform="translate(852.0 217.0) scale(0.69)"/><use href="#pine" fill="#183e46" transform="translate(865.0 217.3) scale(0.80)"/><use href="#pine" fill="#183e46" transform="translate(878.0 218.1) scale(0.77)"/><use href="#pine" fill="#183e46" transform="translate(891.1 219.2) scale(0.30)"/><use href="#pine" fill="#183e46" transform="translate(904.1 220.7) scale(0.21)"/><use href="#pine" fill="#183e46" transform="translate(917.1 222.6) scale(0.93)"/><use href="#pine" fill="#183e46" transform="translate(930.2 224.7) scale(0.83)"/><use href="#pine" fill="#183e46" transform="translate(943.2 227.1) scale(0.87)"/><use href="#pine" fill="#183e46" transform="translate(956.3 229.8) scale(0.92)"/><use href="#pine" fill="#183e46" transform="translate(969.3 232.5) scale(0.37)"/><use href="#pine" fill="#183e46" transform="translate(982.3 235.4) scale(0.23)"/><use href="#pine" fill="#183e46" transform="translate(995.4 238.3) scale(0.38)"/><use href="#pine" fill="#183e46" transform="translate(1008.4 241.1) scale(0.90)"/><use href="#pine" fill="#183e46" transform="translate(1021.4 243.9) scale(0.50)"/><use href="#pine" fill="#183e46" transform="translate(1034.5 246.6) scale(0.41)"/><use href="#pine" fill="#183e46" transform="translate(1047.5 249.0) scale(0.44)"/><use href="#pine" fill="#183e46" transform="translate(1060.5 251.2) scale(0.62)"/><use href="#pine" fill="#183e46" transform="translate(1073.6 253.1) scale(0.87)"/><use href="#pine" fill="#183e46" transform="translate(1086.6 254.6) scale(0.43)"/><use href="#pine" fill="#183e46" transform="translate(1099.6 255.8) scale(0.94)"/><use href="#pine" fill="#183e46" transform="translate(1112.7 256.6) scale(0.83)"/><use href="#pine" fill="#183e46" transform="translate(1125.7 257.0) scale(0.31)"/><use href="#pine" fill="#183e46" transform="translate(1138.8 256.9) scale(0.78)"/><use href="#pine" fill="#183e46" transform="translate(1151.8 256.5) scale(0.77)"/><use href="#pine" fill="#183e46" transform="translate(1164.8 255.6) scale(0.54)"/><use href="#pine" fill="#183e46" transform="translate(1177.9 254.3) scale(0.95)"/><use href="#pine" fill="#183e46" transform="translate(1190.9 252.7) scale(0.17)"/><use href="#pine" fill="#183e46" transform="translate(1203.9 250.8) scale(0.99)"/><use href="#pine" fill="#183e46" transform="translate(1217.0 248.5) scale(0.57)"/>
+<path d="M400 280 Q530 225 765 231 T1060 195 Q1140 173 1210 225V280Z" fill="url(#snow)"/>
+<g transform="translate(862,105)">
+<path d="M10 114H108L60 37Z" fill="#8f4e36"/><path d="M60 37L117 37 169 104 108 114Z" fill="#2d4955"/><path d="M17 114H106L60 49Z" fill="#c2734b"/>
+<path d="M25 112L60 59L94 112Z" fill="#522f2d"/><path d="M38 105L60 71L82 105Z" fill="#ffd782"/>
+<path stroke="#7d3926" stroke-width="3" d="M60 68V108M36 93H84"/>
+<path d="M90 46V16H103V46" fill="#8e5241"/><path d="M85 16h21" stroke="#e4efeb" stroke-width="6"/>
+<path fill="#f1eee0" d="M-2 113L57 29H120L177 105 109 112 60 46 9 114Z"/><path fill="#9cbfc4" d="M71 38H117L168 104 113 109Z"/>
+<path d="M99 8C71 1 114 -8 93 -17S52 -18 67 -38" fill="none" stroke="#fffbd9" stroke-width="5" opacity=".4" stroke-linecap="round"/>
+<circle cx="60" cy="96" r="60" fill="url(#halo)" opacity=".64"/>
+<circle cx="8" cy="105" r="2.2" fill="#ff9565"/><circle cx="16.6" cy="93.7" r="2.2" fill="#ffe6a1"/><circle cx="25.2" cy="82.4" r="2.2" fill="#ff9565"/><circle cx="33.8" cy="71.1" r="2.2" fill="#ffe6a1"/><circle cx="42.4" cy="59.8" r="2.2" fill="#ff9565"/><circle cx="51" cy="48.5" r="2.2" fill="#ffe6a1"/><circle cx="59.599999999999994" cy="37.19999999999999" r="2.2" fill="#ff9565"/><circle cx="68.19999999999999" cy="48.5" r="2.2" fill="#ffe6a1"/><circle cx="76.8" cy="59.8" r="2.2" fill="#ff9565"/><circle cx="85.39999999999999" cy="71.1" r="2.2" fill="#ffe6a1"/><circle cx="94" cy="82.4" r="2.2" fill="#ff9565"/><circle cx="102.6" cy="93.7" r="2.2" fill="#ffe6a1"/><circle cx="111.19999999999999" cy="105" r="2.2" fill="#ff9565"/>
+</g>
+<path d="M1005 196L1020 96L1035 196M1011 156H1030L1015 131H1025M1009 176L1030 156M1011 156L1032 176" fill="none" stroke="#2d434a" stroke-width="3"/>
+<circle cx="1020" cy="96" r="6" fill="#ff925e"/>
+<path d="M1008 84Q996 95 1008 108M1032 84Q1044 95 1032 108M1001 77Q983 95 1001 114M1039 77Q1057 95 1039 114" fill="none" stroke="#ffefd3" stroke-linecap="round" stroke-width="2"/>
+<path d="M930 212Q940 224 888 242T926 280H857Q789 256 865 239T918 212" fill="#f8f1dd" opacity=".84"/>
+<path d="M887 280Q1031 190 1200 219V280Z" fill="#69a0ab"/>
+<path d="M931 280Q1036 216 1200 237V280Z" fill="#295467"/>
+<use href="#pine" fill="#112f3c" transform="translate(600 266) scale(1.6)"/><use href="#pine" fill="#112f3c" transform="translate(650 284) scale(1.35)"/><use href="#pine" fill="#112f3c" transform="translate(752 302) scale(1.1)"/><use href="#pine" fill="#112f3c" transform="translate(780 266) scale(0.8500000000000001)"/><use href="#pine" fill="#112f3c" transform="translate(830 284) scale(0.6000000000000001)"/><use href="#pine" fill="#112f3c" transform="translate(1072 302) scale(1.6)"/><use href="#pine" fill="#112f3c" transform="translate(1094 266) scale(1.3800000000000001)"/><use href="#pine" fill="#112f3c" transform="translate(1149 284) scale(1.6600000000000001)"/><use href="#pine" fill="#112f3c" transform="translate(1188 302) scale(1.9400000000000002)"/>
+<circle cx="693" cy="166" r="0.9" fill="#f1f5ed" opacity=".72"/><circle cx="744" cy="268" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="658" cy="164" r="1.7" fill="#f1f5ed" opacity=".72"/><circle cx="1151" cy="223" r="0.0" fill="#f1f5ed" opacity=".72"/><circle cx="712" cy="265" r="0.8" fill="#f1f5ed" opacity=".72"/><circle cx="841" cy="248" r="0.2" fill="#f1f5ed" opacity=".72"/><circle cx="1012" cy="204" r="0.0" fill="#f1f5ed" opacity=".72"/><circle cx="695" cy="148" r="0.1" fill="#f1f5ed" opacity=".72"/><circle cx="947" cy="266" r="0.0" fill="#f1f5ed" opacity=".72"/><circle cx="614" cy="231" r="0.0" fill="#f1f5ed" opacity=".72"/><circle cx="728" cy="272" r="1.5" fill="#f1f5ed" opacity=".72"/><circle cx="893" cy="157" r="1.0" fill="#f1f5ed" opacity=".72"/><circle cx="766" cy="225" r="1.7" fill="#f1f5ed" opacity=".72"/><circle cx="724" cy="231" r="0.3" fill="#f1f5ed" opacity=".72"/><circle cx="841" cy="220" r="1.7" fill="#f1f5ed" opacity=".72"/><circle cx="860" cy="162" r="0.5" fill="#f1f5ed" opacity=".72"/><circle cx="966" cy="171" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="1107" cy="174" r="0.3" fill="#f1f5ed" opacity=".72"/><circle cx="787" cy="227" r="0.9" fill="#f1f5ed" opacity=".72"/><circle cx="927" cy="239" r="1.5" fill="#f1f5ed" opacity=".72"/><circle cx="1021" cy="256" r="0.8" fill="#f1f5ed" opacity=".72"/><circle cx="944" cy="233" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="629" cy="236" r="0.1" fill="#f1f5ed" opacity=".72"/><circle cx="791" cy="226" r="0.3" fill="#f1f5ed" opacity=".72"/><circle cx="766" cy="143" r="0.5" fill="#f1f5ed" opacity=".72"/><circle cx="927" cy="218" r="1.4" fill="#f1f5ed" opacity=".72"/><circle cx="698" cy="193" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="906" cy="223" r="0.7" fill="#f1f5ed" opacity=".72"/><circle cx="981" cy="219" r="1.8" fill="#f1f5ed" opacity=".72"/><circle cx="1134" cy="243" r="0.0" fill="#f1f5ed" opacity=".72"/><circle cx="861" cy="168" r="1.1" fill="#f1f5ed" opacity=".72"/><circle cx="842" cy="235" r="0.4" fill="#f1f5ed" opacity=".72"/><circle cx="710" cy="207" r="1.5" fill="#f1f5ed" opacity=".72"/><circle cx="773" cy="225" r="0.9" fill="#f1f5ed" opacity=".72"/><circle cx="1183" cy="169" r="1.5" fill="#f1f5ed" opacity=".72"/><circle cx="633" cy="261" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="825" cy="169" r="1.0" fill="#f1f5ed" opacity=".72"/><circle cx="1118" cy="249" r="0.9" fill="#f1f5ed" opacity=".72"/><circle cx="770" cy="145" r="1.4" fill="#f1f5ed" opacity=".72"/><circle cx="1061" cy="239" r="1.3" fill="#f1f5ed" opacity=".72"/><circle cx="1097" cy="230" r="1.2" fill="#f1f5ed" opacity=".72"/><circle cx="939" cy="249" r="0.3" fill="#f1f5ed" opacity=".72"/><circle cx="695" cy="217" r="0.6" fill="#f1f5ed" opacity=".72"/><circle cx="918" cy="268" r="0.5" fill="#f1f5ed" opacity=".72"/><circle cx="617" cy="215" r="0.5" fill="#f1f5ed" opacity=".72"/><circle cx="775" cy="264" r="0.3" fill="#f1f5ed" opacity=".72"/><circle cx="1081" cy="186" r="1.1" fill="#f1f5ed" opacity=".72"/><circle cx="941" cy="163" r="1.4" fill="#f1f5ed" opacity=".72"/><circle cx="666" cy="167" r="1.7" fill="#f1f5ed" opacity=".72"/><circle cx="565" cy="216" r="1.8" fill="#f1f5ed" opacity=".72"/>
+</svg><div class="lead"><div class="label">First Snow &nbsp; / &nbsp; Personal photo zine</div><h1 id="headline">One agent drops out.</h1><p id="dek"></p><button id="outage">Take Comet offline</button><button class="sub" id="review">See handoffs ↗</button></div></section>
+<div class="proof"><button id="receipt">See the Fly Sprite run ↗</button><span>The interactive demo runs on your device.</span><a href="https://github.com/DakaPhoenix/snowshift" target="_blank" rel="noopener noreferrer">View the code ↗</a></div>
+<section><div class="row section"><h2>Who’s on shift?</h2><div class="soft">Switch an agent off to see the plan change.</div></div><div class="roster" id="roster"></div></section>
+<div class="work">
+<section class="panel"><div class="row"><h2>Print schedule</h2><label class="controls">Due in <select id="deadline"><option value="30">30 min</option><option value="40">40 min</option><option value="45" selected>45 min</option><option value="60">60 min</option></select></label></div>
+<div id="schedule" class="timeline"></div><div class="details" id="details"></div></section>
+<aside class="data panel" aria-live="polite"><div><div class="label" id="metric"></div><div class="number" id="finish"></div></div><p id="verdict"></p><hr><div><div class="label">Work recovered</div><p id="recovery"></p><small>Across all agents, compared with keeping every task with its original owner.</small></div><button id="brief" class="btn">Review handoffs →</button></aside>
+</div>
+<div class="row info soft"><span>Fictional project · Runs offline · Nothing sent</span><button id="import" class="btn">Open a project file</button><input type="file" id="file" accept=".json" hidden></div><div class="soft" id="status" role="status"></div>
+</main></div>
+<dialog id="modal"><header><h2 id="dialogTitle">Handoffs</h2><button id="close" class="btn">Close</button></header><div id="reviewRows"></div><div id="actions"></div></dialog>
+<script type="module">
+// Snowshift's planner is pure. The same input runs in a browser or on a Sprite.
+// All times are whole minutes from now. Agent minutes are remaining work quota,
+// so waiting for a dependency consumes wall time but does not use quota.
+export const sample = {
+  title: 'First Snow · A winter photo zine',
+  deadline: 45,
+  agents: [
+    { id: 'comet', name: 'Comet', skills: ['edit', 'layout', 'proof'], online: true, minutes: 36 },
+    { id: 'ember', name: 'Ember', skills: ['review', 'proof'], online: true, minutes: 20 },
+    { id: 'nova', name: 'Nova', skills: ['edit', 'proof', 'review'], online: true, minutes: 26 },
+    { id: 'orbit', name: 'Orbit', skills: ['layout', 'print'], online: true, minutes: 28 }
+  ],
+  tasks: [
+    { id: 'select', title: 'Choose the final eight photos', skill: 'edit', minutes: 13,
+      after: [], owner: 'comet', private: false,
+      checkpoint: 'Twelve frames shortlisted. Keep the station shot as the opener.' },
+    { id: 'releases', title: 'Check photo releases', skill: 'review', minutes: 8,
+      after: [], owner: 'ember', private: true,
+      checkpoint: 'Three releases checked. Verify the last two in the private folder.' },
+    { id: 'spreads', title: 'Lay out the spreads', skill: 'layout', minutes: 18,
+      after: ['select'], owner: 'comet', private: false,
+      checkpoint: 'Cover locked. Place the eight photos in the saved two-page grid.' },
+    { id: 'captions', title: 'Proof the captions', skill: 'proof', minutes: 9,
+      after: ['select'], owner: 'nova', private: false,
+      checkpoint: 'Captions drafted. Match each place name to the final sequence.' },
+    { id: 'export', title: 'Export the print PDF', skill: 'print', minutes: 7,
+      after: ['releases', 'spreads', 'captions'], owner: 'orbit', private: false,
+      checkpoint: 'Print preset saved. Check bleed and embed fonts before export.' }
+  ]
+}
+
+// Validate the closed wire format before planning. Never evaluate a checkpoint,
+// template a command, or accept an injected assignment from the input.
+const fail = field => { throw new TypeError('Invalid Snowshift ' + field) }
+const data = (x, key) => {
+  const p = Object.getOwnPropertyDescriptor(x, key)
+  return p?.enumerable && Object.hasOwn(p, 'value')
+}
+function record(x, fields, field) {
+  if (!x || typeof x !== 'object' || ![Object.prototype, null].includes(Object.getPrototypeOf(x)) ||
+      Reflect.ownKeys(x).length !== fields.length || !fields.every(k => data(x, k))) fail(field)
+}
+function list(x, min, max, field) {
+  if (!Array.isArray(x) || Object.getPrototypeOf(x) !== Array.prototype || x.length < min || x.length > max ||
+      Reflect.ownKeys(x).length !== x.length + 1) fail(field)
+  for (let i = 0; i < x.length; i++) if (!data(x, i)) fail(field)
+}
+function text(x, n, field) {
+  if (typeof x !== 'string' || !x.length || x.length > n || x.trim() !== x ||
+      /[<>\p{Cc}\p{Cf}]/u.test(x)) fail(field)
+}
+function slug(x, field) {
+  if (typeof x !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$/.test(x)) fail(field)
+}
+function minutes(x, min, field) {
+  if (!Number.isInteger(x) || x < min || x > 1440) fail(field)
+}
+function unique(xs, field) {
+  if (new Set(xs).size !== xs.length) fail(field)
+}
+function validate(input) {
+  record(input, ['title', 'deadline', 'agents', 'tasks'], 'project')
+  const { agents, tasks } = input
+  text(input.title, 100, 'title')
+  minutes(input.deadline, 1, 'deadline')
+  // Bound the exact search by design. A larger job must be split into batches.
+  list(agents, 1, 6, 'agents')
+  list(tasks, 1, 6, 'tasks')
+  for (const a of agents) {
+    record(a, ['id', 'name', 'skills', 'online', 'minutes'], 'agent')
+    slug(a.id, 'agent id')
+    text(a.name, 48, 'agent name')
+    list(a.skills, 1, 12, 'skills')
+    for (const skill of a.skills) slug(skill, 'skill')
+    unique(a.skills, 'duplicate skill')
+    minutes(a.minutes, 0, 'agent minutes')
+    if (typeof a.online !== 'boolean') fail('online flag')
+  }
+  unique(agents.map(a => a.id), 'duplicate agent')
+  const byId = new Map(agents.map((a, i) => [a.id, i]))
+  for (const t of tasks) {
+    record(t, ['id', 'title', 'skill', 'minutes', 'after', 'owner', 'checkpoint', 'private'], 'task')
+    slug(t.id, 'task id')
+    text(t.title, 100, 'task title')
+    text(t.checkpoint, 240, 'checkpoint')
+    slug(t.skill, 'task skill')
+    minutes(t.minutes, 1, 'task minutes')
+    if (!byId.has(t.owner)) fail('owner')
+    if (typeof t.private !== 'boolean') fail('private flag')
+    list(t.after, 0, tasks.length - 1, 'dependencies')
+    for (const dep of t.after) slug(dep, 'dependency id')
+    unique(t.after, 'duplicate dependency')
+  }
+  unique(tasks.map(t => t.id), 'duplicate task')
+  const index = new Map(tasks.map((t, i) => [t.id, i]))
+  const deps = tasks.map(t => t.after.map(id => {
+    if (!index.has(id)) fail('unknown dependency')
+    return index.get(id)
+  }))
+  const mark = tasks.map(() => 0)
+  function visit(i) {
+    if (mark[i] === 1) fail('dependency cycle')
+    if (mark[i] === 2) return
+    mark[i] = 1
+    deps[i].forEach(visit)
+    mark[i] = 2
+  }
+  tasks.forEach((_, i) => visit(i))
+  return { agents, tasks, deps, deadline: input.deadline, owners: tasks.map(t => byId.get(t.owner)) }
+}
+
+// Search every feasible task ordering and assignment. For a fixed ordering,
+// starting each job as early as possible can never make another job later.
+// Sorting starts by (time, task index) removes equivalent interleavings.
+function search({ agents, tasks, deps, deadline, owners }, fixed) {
+  const pool = tasks.map((t, i) => agents
+    .map((_, j) => j)
+    .filter(j => (j === owners[i] || !(fixed || t.private)) &&
+      agents[j].online && agents[j].skills.includes(t.skill))
+    .sort((a, b) => Number(b === owners[i]) - Number(a === owners[i]) || a - b))
+  const free = agents.map(() => 0)
+  const quota = agents.map(a => a.minutes)
+  const chosen = tasks.map(() => -1)
+  const ends = tasks.map(() => null)
+  let best
+  function walk(prev, time, count, onTime, moved, finish, sum) {
+    // Prefer on-time tasks, then fewer blockers, then fewer handoffs. Break
+    // ties by final and total completion time, then stable traversal order.
+    const score = [onTime, count, -moved, -finish, -sum]
+    const delta = best && score.findIndex((n, i) => n !== best.score[i])
+    if (!best || (delta >= 0 && score[delta] > best.score[delta])) {
+      best = { score, chosen: chosen.slice(), ends: ends.slice(), quota: quota.slice(), finish, moved }
+    }
+    if (count === tasks.length) return
+    let possible = count, punctual = onTime
+    for (let i = 0; i < tasks.length; i++) {
+      if (chosen[i] >= 0) continue
+      const duration = tasks[i].minutes
+      let earliest = Infinity
+      for (const j of pool[i]) {
+        if (quota[j] >= duration) earliest = Math.min(earliest, Math.max(time, free[j]))
+      }
+      if (earliest < Infinity) possible++
+      if (earliest + duration <= deadline) punctual++
+    }
+    // Optimistic bound, ignoring dependencies and shared capacity.
+    if (punctual < best.score[0] || (punctual === best.score[0] &&
+        (possible < best.score[1] || (possible === best.score[1] && moved > best.moved)))) return
+    for (let i = 0; i < tasks.length; i++) {
+      if (chosen[i] >= 0 || deps[i].some(k => ends[k] === null)) continue
+      const ready = deps[i].reduce((t, k) => Math.max(t, ends[k]), 0)
+      const duration = tasks[i].minutes
+      for (const j of pool[i]) {
+        const before = free[j]
+        const start = Math.max(before, ready)
+        if (quota[j] < duration || start < time || (start === time && i < prev)) continue
+        const end = start + duration
+        chosen[i] = j
+        ends[i] = free[j] = end
+        quota[j] -= duration
+        walk(i, start, count + 1, onTime + Number(end <= deadline),
+          moved + Number(j !== owners[i]), Math.max(finish, end), sum + end)
+        quota[j] += duration
+        free[j] = before
+        ends[i] = null
+        chosen[i] = -1
+      }
+    }
+  }
+  walk(-1, 0, 0, 0, 0, 0, 0)
+  return best
+}
+
+export function plan(input) {
+  const project = validate(input)
+  const { agents, tasks, deps, owners, deadline } = project
+  const result = search(project, false)
+  // Gross work recovered by deadline, never hypothetical wait time for an
+  // offline agent. Include downstream work unlocked by a handoff. Compare
+  // against the best schedule under the SAME outage, quotas and original owners.
+  const original = result.moved ? search(project, true) : result
+  let saved = 0, blocked = 0, late = 0
+  const rows = tasks.map((t, i) => {
+    const from = agents[owners[i]]
+    const to = agents[result.chosen[i]]
+    const end = result.ends[i]
+    const state = !to ? 'blocked' : from === to ? 'kept' : 'moved'
+    let reason
+    if (!to) {
+      blocked++
+      const missing = deps[i].find(k => result.ends[k] === null)
+      if (missing !== undefined) reason = 'Waiting on “' + tasks[missing].title + '”.'
+      else if (t.private) reason = 'Private work can only resume with ' + from.name + '.'
+      else if (!agents.some(a => a.online && a.skills.includes(t.skill))) reason = 'No matching agent is online.'
+      else reason = 'No matching agent has enough minutes left.'
+    } else {
+      if (end > deadline) late++
+      else if (original.ends[i] === null || original.ends[i] > deadline) saved += t.minutes
+      if (t.private) reason = 'Only ' + from.name + ' can handle this private step.'
+      else if (from === to) reason = 'Original assignment kept.'
+      else if (!from.online) reason = from.name + ' is offline. ' + to.name + ' can resume here.'
+      else if (!from.skills.includes(t.skill)) reason = to.name + ' has the required skill.'
+      else if (result.quota[owners[i]] < t.minutes) reason = from.name + ' has too few minutes left.'
+      else reason = 'Handoff keeps more work on time.'
+    }
+    return { id: t.id, title: t.title, owner: to?.id ?? null, previous: t.owner,
+      start: end === null ? null : end - t.minutes, end, state, reason,
+      checkpoint: t.private && !to ? 'Private checkpoint withheld.' : t.checkpoint }
+  })
+  return { finish: result.finish, saved, moved: result.moved, blocked, late, rows }
+}
+
+// Inlined after the planner for the offline single-file demo.
+const $=id=>document.getElementById(id)
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const palette=['#ffcb9d','#ffd98b','#a7e4cd','#c4d6fa','#eabddd','#c7deb1']
+function avatar(i,off){
+ const top=[
+ '<path d="M20 22Q17 3 38 8L52 21" fill="#dd683e"/><circle cx="39" cy="8" r="5" fill="#fffbdd"/><path d="M14 22H53" stroke="#feefdd" stroke-width="7"/>',
+ '<path d="M11 31V24Q30 1 53 24V34" stroke="#284d55" stroke-width="5" fill="none"/><path d="M8 32V42M56 32V42" stroke="#ea9247" stroke-width="9"/>',
+ '<path d="M29 19L19 10M36 19L46 10" stroke="#224050" stroke-width="3"/><circle cx="18" cy="9" r="4" fill="#157566"/><circle cx="46" cy="9" r="4" fill="#157566"/>',
+ '<circle cx="34" cy="13" r="6" fill="#4565aa"/><path d="M13 22Q32 0 51 22" fill="#4a69a3"/><path d="M12 22H52" stroke="#f0f6fd" stroke-width="6"/>'
+ ][i%4]
+ return '<svg aria-hidden="true" class="portrait" viewBox="0 0 64 64"><rect width="64" height="64" rx="19" fill="'+palette[i]+'"/><rect x="10" y="17" width="44" height="36" rx="15" fill="#fffdf3"/><rect x="15" y="25" width="34" height="22" rx="10" fill="#1c3d49"/><path d="'+(off?'M22 37h6M36 37h6':'M25 33v6M39 33v6')+'" stroke="#fffcda" stroke-width="3.5" stroke-linecap="round"/>'+top+'</svg>'
+}
+let project=structuredClone(sample),result,selected=0,custom=false
+const person=id=>project.agents.find(a=>a.id===id)
+const name=id=>safe(person(id)?.name??'Waiting')
+const color=id=>palette[project.agents.findIndex(a=>a.id===id)]
+function render(){
+ result=plan(project)
+ const a=project.agents, down=a.filter(p=>!p.online), f=result.finish
+ const {blocked:b,late:l,moved:m}=result, free=project.deadline-f
+ const count=project.tasks.length
+ $('headline').textContent=b?'A task needs its owner.':l?'The deadline is tight.':m?'The handoff is ready.':down.length?'Still on schedule.':'What if your AI clocks out?'
+ $('dek').textContent=b?b+' of '+count+' tasks paused. Restore a missing skill or bring the original owner back online.':m?m+' task'+(m===1?' has':'s have')+' a new owner. Each backup gets the last checkpoint. Private work stays with its owner.':custom?'Test a handoff by switching an agent off. Your file stays on this device.':'The zine goes to print in '+project.deadline+' minutes. Simulate a quota limit and see who can finish the work.'
+ $('outage').textContent=down.length?'Restore the team':'Take '+a[0].name+' offline'
+ $('roster').style.gridTemplateColumns=a.length===4?'':'repeat(auto-fit,minmax(min(190px,100%),1fr))'
+ $('roster').innerHTML=a.map((p,i)=>'<button role="switch" aria-checked="'+p.online+'" aria-label="'+safe(p.name)+' online" class="person '+(p.online?'':'off')+'"><span class="row"><span class="identity">'+avatar(i,!p.online)+'<span><strong>'+safe(p.name)+'</strong><small>'+(p.online?p.minutes+' min left':'Offline')+'</small></span></span><span class="switch"></span></span></button>').join('')
+ ;[...$('roster').children].forEach((el,i)=>el.onclick=()=>{a[i].online=!a[i].online;choose();render();$('roster').children[i].focus({preventScroll:true})})
+ const scale=Math.max(4,4*Math.ceil(Math.max(project.deadline,f||0)/4))
+ $('schedule').innerHTML='<div class="marks"><span>Task / owner</span><div class="ticks">'+[0,1,2,3,4].map(i=>'<span>'+i*scale/4+'m</span>').join('')+'</div></div>'+result.rows.map((r,i)=>{
+  const t=project.tasks[i],delta=t.minutes/scale*100
+  return '<button aria-pressed="'+(i===selected)+'" class="task '+(i===selected?'chosen':'')+'"><span class="title">'+safe(r.title)+'<small>'+(r.state==='moved'?name(r.previous)+' → ':'')+name(r.owner)+(t.private?' · Private':'')+'</small></span><span class="lane">'+(r.owner?'<span class="bar '+r.state+(r.end>project.deadline?' late':'')+'" style="left:'+r.start/scale*100+'%;width:'+delta+'%;background:'+color(r.owner)+'">'+(delta>=12?t.minutes+'m':'')+'</span>':'<span class="bar held">Paused</span>')+'</span></button>'
+ }).join('')
+ const children=[...$('schedule').children].slice(1)
+ children.forEach((el,i)=>el.onclick=()=>{selected=i;children.forEach((c,k)=>{c.classList.toggle('chosen',k===i);c.setAttribute('aria-pressed',k===i)});detail()})
+ detail()
+ $('metric').textContent=b?'Tasks paused':l?'Finish past deadline':'Ready for review in'
+ $('finish').textContent=b?b+' / '+count:f+' min'
+ $('verdict').textContent=b?'The project cannot finish until all required steps are covered.':free>0?'That leaves '+free+' minutes before the deadline.':free===0?'No buffer remains.':'The schedule runs '+(-free)+' minutes over.'
+ $('recovery').textContent=result.saved+' minutes back on schedule'
+ $('review').textContent='See handoffs ('+m+')'
+ $('brief').textContent=m?'Review '+m+' handoff'+(m===1?'':'s')+' →':'Review plan →'
+ $('deadline').value=String(project.deadline)
+}
+function choose(){const r=plan(project).rows;selected=Math.max(0,r.findIndex(t=>t.state==='blocked')<0?r.findIndex(t=>t.state==='moved'):r.findIndex(t=>t.state==='blocked'))}
+function detail(){
+ const t=project.tasks[selected],r=result.rows[selected]
+ $('details').innerHTML='<b>'+(r.owner?r.start+'–'+r.end+' min · ':'')+safe(r.reason)+'</b><p>'+(t.private?'Private checkpoint hidden. Only the original owner can continue.':'Last checkpoint · '+safe(r.checkpoint))+'</p>'
+}
+function saveAs(data,filename){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function modal(title,html,label,action){
+ $('dialogTitle').textContent=title;$('reviewRows').innerHTML=html;$('actions').replaceChildren()
+ if(action){const button=document.createElement('button');button.className='btn primary';button.textContent=label;button.onclick=action;$('actions').appendChild(button)}
+ $('modal').showModal()
+}
+function review(){
+ const moves=result.rows.filter(r=>r.state==='moved').map(r=>({task:r.title,from:person(r.previous).name,to:person(r.owner).name,window:[r.start,r.end],checkpoint:r.checkpoint}))
+ const html=moves.map(m=>'<p class="step"><b>'+safe(m.task)+'</b><br>'+safe(m.from)+' → '+safe(m.to)+' · '+m.window.join('–')+' min<br>'+safe(m.checkpoint)+'</p>').join('')||'<p>No tasks can or need to move right now. Select a task in the schedule for its reason.</p>'
+ modal('Review handoffs',html+'<p>'+result.blocked+' paused · '+result.late+' late. Private steps stay out of the export. No work is sent or executed.</p>','Save handoff file',moves.length?()=>saveAs({mode:'preview',handoffs:moves},'snowshift-handoffs.json'):null)
+}
+$('close').onclick=()=>$('modal').close()
+$('receipt').onclick=()=>modal('The Sprite run','<p>December 26, 2026 · Hack-mas</p><p>We ran the planner on a private Fly.io Sprite. Before handing work to the backups, it checked a synthetic service through a Sprites Custom API connector. The agent sent no files or secrets to that service.</p><p class="step"><b>3 agents available · 5 tasks scheduled</b><br>2 handoffs · 0 blocked · 38 minutes to print</p><p>The 38 minutes are the simulated project schedule. The test Sprite was stopped afterward. This page replays the same planning logic locally.</p>','Replay this scenario',()=>{$('modal').close();applyProject(sample,false);$('outage').click()})
+$('review').onclick=$('brief').onclick=review
+$('guide').onclick=()=>modal('Run a rescue','<p><b>1. Take Comet offline.</b> Snowshift checks who can pick up the photos and layout without missing a dependency or exceeding a quota.</p><p><b>2. Review handoffs.</b> Save just the reassigned tasks and where to resume. Switch Ember off to see why the private release check stays put.</p><p><b>3. Try your project.</b> Edit the example JSON, then open it here. Use up to six agents and six tasks. No internet or work accounts required.</p><p>This demo simulates an available shared asset service. The separate Sprite runner checks that service through a real connector before planning.</p>','Save example JSON',()=>saveAs(sample,'snowshift-example.json'))
+$('outage').onclick=()=>{const team=project.agents;if(team.some(p=>!p.online))team.forEach(p=>p.online=true);else team[0].online=false;choose();render()}
+$('deadline').onchange=e=>{project.deadline=Number(e.target.value);choose();render()}
+function applyProject(input,user){
+ plan(input)
+ project=structuredClone(input);selected=0;custom=user
+ document.querySelector('.lead .label').textContent=project.title
+ document.querySelector('.info span').textContent=(user?'Local project':'Fictional project')+' · Runs offline · Nothing sent'
+ document.querySelector('.panel h2').textContent=user?'Schedule':'Print schedule'
+ $('deadline').replaceChildren(...[...new Set([30,40,45,60,project.deadline])].sort((a,b)=>a-b).map(n=>new Option(n+' min',n)))
+ $('status').textContent='';render()
+}
+$('reset').onclick=()=>applyProject(sample,false)
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{if(file.size>32768)throw Error();applyProject(JSON.parse(await file.text()),true)}
+ catch{$('status').textContent='Could not open that project. Check the example file under How it works. Maximum file size is 32 KB.'}
+ e.target.value=''
+}
+applyProject(sample,false)
+
+</script></body></html>

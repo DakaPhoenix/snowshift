@@ -1,0 +1,108 @@
+{
+  "title": "First Snow · A winter photo zine",
+  "deadline": 45,
+  "agents": [
+    {
+      "id": "comet",
+      "name": "Comet",
+      "skills": [
+        "edit",
+        "layout",
+        "proof"
+      ],
+      "online": true,
+      "minutes": 36
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "skills": [
+        "review",
+        "proof"
+      ],
+      "online": true,
+      "minutes": 20
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "skills": [
+        "edit",
+        "proof",
+        "review"
+      ],
+      "online": true,
+      "minutes": 26
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "skills": [
+        "layout",
+        "print"
+      ],
+      "online": true,
+      "minutes": 28
+    }
+  ],
+  "tasks": [
+    {
+      "id": "select",
+      "title": "Choose the final eight photos",
+      "skill": "edit",
+      "minutes": 13,
+      "after": [],
+      "owner": "comet",
+      "private": false,
+      "checkpoint": "Twelve frames shortlisted. Keep the station shot as the opener."
+    },
+    {
+      "id": "releases",
+      "title": "Check photo releases",
+      "skill": "review",
+      "minutes": 8,
+      "after": [],
+      "owner": "ember",
+      "private": true,
+      "checkpoint": "Three releases checked. Verify the last two in the private folder."
+    },
+    {
+      "id": "spreads",
+      "title": "Lay out the spreads",
+      "skill": "layout",
+      "minutes": 18,
+      "after": [
+        "select"
+      ],
+      "owner": "comet",
+      "private": false,
+      "checkpoint": "Cover locked. Place the eight photos in the saved two-page grid."
+    },
+    {
+      "id": "captions",
+      "title": "Proof the captions",
+      "skill": "proof",
+      "minutes": 9,
+      "after": [
+        "select"
+      ],
+      "owner": "nova",
+      "private": false,
+      "checkpoint": "Captions drafted. Match each place name to the final sequence."
+    },
+    {
+      "id": "export",
+      "title": "Export the print PDF",
+      "skill": "print",
+      "minutes": 7,
+      "after": [
+        "releases",
+        "spreads",
+        "captions"
+      ],
+      "owner": "orbit",
+      "private": false,
+      "checkpoint": "Print preset saved. Check bleed and embed fonts before export."
+    }
+  ]
+}
