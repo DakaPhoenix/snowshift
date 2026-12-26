@@ -3,7 +3,24 @@
 import {sample,plan} from './engine.mjs'
 import {probe} from './feed.mjs'
 import {pathToFileURL} from 'node:url'
-import {readFile} from 'node:fs/promises'
+import fs from 'node:fs/promises'
+
+// Read at most one byte beyond the limit, even if the file grows mid-read.
+async function readProject(source){
+  const buffer=Buffer.alloc(32768+1)
+  const file=await fs.open(source,'r')
+  let size=0
+  try{
+    while(size<buffer.length){
+      const {bytesRead}=await file.read(buffer,size,buffer.length-size)
+      if(!bytesRead)break
+      size+=bytesRead
+    }
+  }finally{await file.close()}
+  if(size===buffer.length)throw Error('INPUT_SIZE')
+  // Match the browser's File.text() handling of a leading UTF-8 BOM.
+  return JSON.parse(new TextDecoder().decode(buffer.subarray(0,size)))
+}
 
 export function rescue(available){
   const input=structuredClone(sample)
@@ -24,9 +41,7 @@ export function packets(result){
 export async function agent(args,check=probe){
   const [mode,source]=args
   if(mode==='--plan'&&args.length===2){
-    const raw=await readFile(source)
-    if(raw.length>32768)throw Error('INPUT_SIZE')
-    const input=JSON.parse(raw)
+    const input=await readProject(source)
     const result=plan(input)
     return {ok:true,source:'local-file',...result,rows:result.rows.map((r,i)=>input.tasks[i].private?
       {id:r.id,state:r.state,owner:r.owner,restricted:true}:r)}

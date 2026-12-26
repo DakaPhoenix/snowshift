@@ -14,8 +14,10 @@ export async function probe(name,find=discover,get=fetch){
   if(name!==connectorName)throw Error('CONNECTOR_NAME')
   const data=await find(name)
   const c=data?.connector
-  if(data?.match!=='connected'||!c||![c.name,c.provider_account_name,c.display_name].includes(name)
-      ||(c.provider&&c.provider!=='custom_api'))throw Error('CONNECTOR_SCOPE')
+  // A display label alone is not an identifier. Prefer the provider account
+  // when present, and reject an incomplete or unexpected connector record.
+  if(data?.match!=='connected'||c?.provider!=='custom_api'||
+      (c.provider_account_name??c.name)!==name)throw Error('CONNECTOR_SCOPE')
   const base=c.gateway_base_url
   if(typeof base!=='string'||!/^http:\/\/sprite\.internal\/v1\/gateway\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\/?$/i.test(base))throw Error('CONNECTOR_URL')
   const res=await get(base.replace(/\/$/,'')+'/status/200',{

@@ -171,6 +171,24 @@ function search({ agents, tasks, deps, deadline, owners }, fixed) {
   return best
 }
 
+// The same outage and quota limits with transfers disabled. The comparison
+// only needs timing and ownership, so it never carries checkpoint text.
+export function planOriginal(input) {
+  const project = validate(input)
+  const { finish, ends } = search(project, true)
+  let blocked = 0, late = 0
+  const rows = project.tasks.map((t, i) => {
+    const end = ends[i]
+    if (end === null) {
+      blocked++
+      return { id: t.id, owner: null, start: null, end, state: 'blocked' }
+    }
+    if (end > project.deadline) late++
+    return { id: t.id, owner: t.owner, start: end - t.minutes, end, state: 'kept' }
+  })
+  return { finish, rows, blocked, late }
+}
+
 export function plan(input) {
   const project = validate(input)
   const { agents, tasks, deps, owners, deadline } = project
@@ -189,9 +207,14 @@ export function plan(input) {
     if (!to) {
       blocked++
       const missing = deps[i].find(k => result.ends[k] === null)
-      if (missing !== undefined) reason = 'Waiting on “' + tasks[missing].title + '”.'
-      else if (t.private) reason = 'Private work can only resume with ' + from.name + '.'
-      else if (!agents.some(a => a.online && a.skills.includes(t.skill))) reason = 'No matching agent is online.'
+      if (missing !== undefined) {
+        reason = tasks[missing].private ? 'Waiting on a private prerequisite.' : 'Waiting on “' + tasks[missing].title + '”.'
+      } else if (t.private) {
+        const issue = !from.online ? 'is offline'
+          : !from.skills.includes(t.skill) ? 'needs the ' + t.skill + ' skill'
+          : 'needs ' + t.minutes + ' min and has ' + result.quota[owners[i]] + ' min left'
+        reason = 'This private step must stay with ' + from.name + ', who ' + issue + '.'
+      } else if (!agents.some(a => a.online && a.skills.includes(t.skill))) reason = 'No matching agent is online.'
       else reason = 'No matching agent has enough minutes left.'
     } else {
       if (end > deadline) late++

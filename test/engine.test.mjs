@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { plan, sample } from '../engine.mjs'
+import { plan, planOriginal, sample } from '../engine.mjs'
 
 const fresh = () => structuredClone(sample)
 const byId = (plan, id) => plan.rows.find(row => row.id === id)
@@ -72,6 +72,25 @@ test('Comet drops out and the handoff unlocks parallel work', () => {
   assert.deepEqual(out, plan(input))
 })
 
+test('original owners preserve outages, quotas, dependencies and the deadline', () => {
+  const input = fresh()
+  input.agents[0].online = false
+  const original = planOriginal(input)
+  assert.deepEqual([original.finish, original.blocked, original.late], [8, 4, 0])
+  assert.deepEqual(byId(original, 'releases'), { id: 'releases', owner: 'ember', start: 0, end: 8, state: 'kept' })
+  assert.deepEqual(byId(original, 'export'), { id: 'export', owner: null, start: null, end: null, state: 'blocked' })
+  assert.ok(!JSON.stringify(original).includes(input.tasks[1].checkpoint))
+  input.agents[0].online = true
+  input.agents[0].minutes = 13
+  input.deadline = 20
+  const limited = planOriginal(input)
+  assert.deepEqual([limited.finish, limited.blocked, limited.late], [22, 2, 1])
+  assert.equal(byId(limited, 'captions').start, 13)
+  assert.equal(byId(limited, 'spreads').owner, null)
+  input.deadline = 0
+  assert.throws(() => planOriginal(input), TypeError)
+})
+
 test('quota exhaustion triggers the smallest necessary handoff', () => {
   const input = fresh()
   input.agents[0].minutes = 13
@@ -84,13 +103,18 @@ test('quota exhaustion triggers the smallest necessary handoff', () => {
 })
 
 test('privacy overrides the availability of a second qualified reviewer', () => {
-  for (const outage of [{ online: false }, { minutes: 7 }]) {
+  for (const [outage, reason] of [
+    [{ online: false }, /Ember.*offline/],
+    [{ minutes: 7 }, /Ember.*8 min.*7 min/],
+    [{ skills: ['proof'] }, /Ember.*review skill/]
+  ]) {
     const input = fresh()
     Object.assign(input.agents[1], outage)
     const out = plan(input)
     checkSchedule(input, out)
     assert.equal(out.blocked, 2)
     assert.equal(byId(out, 'releases').owner, null)
+    assert.match(byId(out, 'releases').reason, reason)
     assert.ok(!JSON.stringify(out).includes(input.tasks[1].checkpoint))
     assert.match(byId(out, 'export').reason, /Waiting/)
     input.tasks[1].private = false
@@ -159,6 +183,15 @@ test('all sample outage combinations are deterministic, feasible and non-mutatin
     input.agents.forEach((a, i) => { a.online = Boolean(mask & (1 << i)) })
     const clone = structuredClone(input)
     const result = plan(input)
+    const baseline = planOriginal(input)
+    const recovered = result.rows.reduce((total, row, i) => {
+      const before = baseline.rows[i]
+      assert.ok(before.owner === null || before.owner === input.tasks[i].owner)
+      const gained = row.end !== null && row.end <= input.deadline &&
+        (before.end === null || before.end > input.deadline)
+      return total + (gained ? input.tasks[i].minutes : 0)
+    }, 0)
+    assert.equal(result.saved, recovered)
     checkSchedule(input, result)
     assert.deepEqual(result, plan(clone))
     assert.deepEqual(input, clone)

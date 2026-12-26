@@ -1,24 +1,35 @@
 # Snowshift
 
-A personal handoff agent for the moment an AI runs out of quota. Snowshift finds an available substitute, carries forward the last useful checkpoint and keeps private steps with their original owner.
+[![45 minutes to print. One AI runs out of quota. Can the crew save the zine?](docs/cover.png)](https://dakaphoenix.github.io/snowshift/)
+
+The printer starts in 45 minutes. Comet, the AI handling both the photos and the layout, runs out of quota. Most of the team can help. Only Ember can check the private releases.
+
+Snowshift finds available substitutes and gives each one a place to resume. It leaves private steps with their original owners.
 
 ## Try it in a minute
 
-Open the [interactive demo](https://dakaphoenix.github.io/snowshift/) or download [Snowshift.html](Snowshift.html) and open it in a current browser. It runs offline without an account, external fonts, cookies or telemetry.
+Open the [interactive demo](https://dakaphoenix.github.io/snowshift/) or [download Snowshift.html](https://github.com/DakaPhoenix/snowshift/raw/refs/heads/main/Snowshift.html) and open it in a current browser. It works offline without an account, external fonts, cookies or telemetry.
 
-On December 26, 2026, a private Fly.io Sprite used a Custom API connector and returned this result. We verified the cold stop after the run. The finish time is the simulated project schedule.
+1. Select **Take Comet offline**. Nova picks the photos and Orbit takes over the layout.
+2. Compare **Original owners** with **With Snowshift** in the print schedule. With the same outage, one step finishes on time with the original owners. Snowshift schedules all five in 38 minutes.
+3. Select **Review 2 handoffs** to see both checkpoints, then **Read First Snow**. Turn the pages with the arrows or swipe on a phone. **Print zine** lays out all eight illustrations for printing or saving as a PDF.
+4. Switch off Ember. The release check stays private and the export waits. Or open **Sprite run** and select **Simulate failure** to see what happens when the backups lose the photo workspace.
+
+The zine is an original illustrated sample. The agent plans the work and prepares handoffs. It doesn't generate the artwork, send tasks to a model or start a print job.
+
+## What ran on Fly
+
+On December 26, 2026, a private Fly.io Sprite used a Custom API connector and returned this result. We verified the cold stop after the run. The finish time is the simulated project schedule. This summary omits the handoff payloads.
 
 ```json
 {"ok":true,"source":"sprite","available":3,"planned":5,"moved":2,"blocked":0,"finish":38}
 ```
 
-1. Take Comet offline during the final 45 minutes before a photo zine goes to print.
-2. Nova takes the photo selection and Orbit takes the page layout. Open **Review 2 handoffs** to see exactly where they can resume.
-3. The five tasks still finish in 38 elapsed minutes. The schedule recovers 47 minutes of work across agents. This includes dependent work that would otherwise miss the deadline.
-4. Take Ember offline too. The private release review stays locked and the print export pauses. Restore the team to compare.
-5. Try a tighter deadline. The red outlines mark work scheduled too late.
+The local demo replays this scenario. A healthy service lets the backups work. An unavailable service leaves just the owner-only review. The demo never calls Fly or an external API.
 
-Use **How it works** to save an example project. Change the project in a text editor, then choose **Open a project file**. Keep sensitive material out of all project files. The private flag controls assignment and the handoff export, not encryption or user authentication.
+## Try your own project
+
+Use **How it works** to save an example project. Change the sample JSON in a text editor, then choose **Open your own project**. Keep sensitive material out of project files. The private flag restricts assignment and handoff exports. It does not encrypt files or authenticate users.
 
 ## How the agent decides
 

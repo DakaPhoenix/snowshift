@@ -20,6 +20,10 @@ test('one approved call with no key, personal data or redirect',async()=>{
  assert.equal(JSON.stringify(proof).includes('private folder'),false)
 })
 for(const [kind,bad] of Object.entries({
+  missingProvider:{...data,connector:{name,gateway_base_url:url}},
+  misleadingDisplay:{...data,connector:{...data.connector,name:'other',display_name:name}},
+  accountMismatch:{...data,connector:{...data.connector,provider_account_name:'other'}},
+  wrongProvider:{...data,connector:{...data.connector,provider:'other'}},
   restricted:{...data,match:'restricted'},other:{...data,connector:{...data.connector,name:'unrelated'}},
   host:{...data,connector:{...data.connector,gateway_base_url:'http://external.test/v1/gateway/id'}},
   path:{...data,connector:{...data.connector,gateway_base_url:url+'/../bad'}},
